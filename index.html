@@ -2,84 +2,117 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyberpunk 2077 | Streetwear</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the fictional chrome and style of Night City in this Cyberpunk 2077 fan-made web design project.">
+  <title>Cyberpunk 2077 | Where Streetwear Meets Cyberware</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main id="home" class="stage">
-    <div class="canvas">
-      <section class="hero" id="screen" aria-label="Cyberpunk streetwear website">
-        <img class="texture" src="assets/background.png" alt="">
-        <img class="character" src="assets/character.png" alt="Cyberpunk character wearing a Samurai jacket">
-        <div class="fade"></div>
-        <img class="city" src="assets/night-city.png" alt="">
-        <div class="city-shade"></div>
-        <header class="header">
-          <a class="brand" href="#home" aria-label="Cyberpunk 2077 home"><img src="assets/logo.png" alt="Cyberpunk 2077"></a>
-          <nav aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <a class="login" href="#login">LOGIN</a>
-          <button class="profile" aria-label="Account menu" aria-expanded="false"><img src="assets/profile.png" alt=""><img class="profile-hover" src="assets/profile-hover.png" alt=""></button>
-          <div class="profile-menu" hidden><span id="account-label">Demo account</span><button id="logout">Log out</button></div>
-        </header>
-        <div class="hero-copy view" data-view="home">
-          <h1>Where Streetwear<span>Meets the Cyberware</span></h1>
-          <p>Find your style today. Don’t miss the<br><span>chance to discover your true potential.</span></p>
-          <a class="signup" href="#signup">
-            <img class="lock-default" src="assets/lock.png" alt="">
-            <img class="lock-hover" src="assets/lock-hover.png" alt="">
-            <span>Sign up for free</span>
-          </a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site light" id="screen">
+    <header class="header">
+      <a class="brand" href="#home" aria-label="Cyberpunk homepage"><img src="assets/logo.png" alt="Cyberpunk 2077" width="3840" height="946"></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="login button" href="#login">LOGIN</a>
+      <div class="account" hidden>
+        <button class="profile" aria-label="Account menu" aria-expanded="false" aria-controls="profile-menu"><img src="assets/profile.png" alt="" width="65" height="59"></button>
+        <div class="profile-menu" id="profile-menu" hidden>
+          <span id="account-label">Demo account</span><button id="logout" type="button">Log out</button>
         </div>
-        <div class="auth-view view" data-view="login" hidden>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero view" data-view="home" aria-labelledby="home-title">
+        <div class="hero-art" aria-hidden="true"><img src="assets/character.png" alt="" width="2160" height="2160"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Welcome to Night City</p>
+          <h1 id="home-title">Where Streetwear<span>Meets the Cyberware</span></h1>
+          <p class="intro">Discover your style through the chrome, characters, and streetwear-inspired aesthetic of Night City.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#signup">Sign up for free <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="#products">Explore chromes</a>
+          </div>
+          <p class="small-note">A fan-made visual catalog inspired by Cyberpunk 2077.</p>
+        </div>
+      </section>
+
+      <section class="auth-view view" data-view="login" aria-labelledby="auth-title" hidden>
+        <div class="hero-art" aria-hidden="true"><img src="assets/character.png" alt="" width="2160" height="2160"></div>
+        <div class="auth-panel">
+          <p class="eyebrow">Night City access terminal</p>
           <h1 id="auth-title">LOG IN</h1>
+          <p class="auth-note">Try the local demo using a made-up username and password. No credentials are saved or sent.</p>
           <form id="login-form" autocomplete="off">
-            <label class="auth-field"><input id="username" type="text" placeholder="USERNAME" aria-label="Demo username" required maxlength="40"><img class="field-divider" src="assets/input-divider.svg" alt=""><img class="user-icon" src="assets/user-icon.png" alt=""></label>
-            <label class="auth-field"><input id="password" type="password" placeholder="PASSWORD" aria-label="Demo password" required autocomplete="off"><img class="field-divider" src="assets/input-divider.svg" alt=""><img class="password-icon" src="assets/password-icon.png" alt=""></label>
-            <div class="auth-options"><label><input type="checkbox" id="remember"> Remember me</label><button type="button" id="forgot">Forgot password?</button></div>
-            <button type="submit" class="auth-submit" id="auth-submit">LOGIN</button>
+            <label for="username">Username</label>
+            <div class="auth-field"><input id="username" type="text" placeholder="USERNAME" required maxlength="40" autocomplete="off"><img class="field-icon" src="assets/user-icon.png" alt=""></div>
+            <label for="password">Demo password</label>
+            <div class="auth-field"><input id="password" type="password" placeholder="PASSWORD" required maxlength="80" autocomplete="off"><button type="button" id="toggle-password" aria-pressed="false" aria-label="Show demo password">Show</button></div>
+            <div class="auth-options"><label><input type="checkbox" id="remember"> Remember me</label><button class="text-button" type="button" id="forgot">Forgot password?</button></div>
+            <button type="submit" class="button primary auth-submit" id="auth-submit">LOGIN</button>
             <p class="auth-switch"><span id="switch-text">Don’t have an account?</span> <a id="switch-link" href="#signup">Sign up now</a></p>
           </form>
         </div>
-        <div class="dashboard view" data-view="dashboard" hidden>
-          <h1 class="section-title">CHOOSE YOUR CHROME</h1>
-          <div class="character-grid">
-            <a href="#products" class="portrait portrait-v" aria-label="View chromes for V"><img class="portrait-bg" src="assets/v-bg.png" alt=""><img class="portrait-person" src="assets/v.png" alt="V wearing a Samurai jacket"></a>
-            <a href="#products" class="portrait portrait-johnny" aria-label="View chromes for Johnny"><img class="portrait-bg" src="assets/johnny-bg.png" alt=""><img class="portrait-person" src="assets/johnny.png" alt="Johnny Silverhand playing guitar"></a>
-          </div>
-        </div>
-        <div class="products view" data-view="products" hidden>
-          <h1 class="section-title">Available Chromes:</h1>
-          <div class="product-grid">
-            <button class="product-card mantis" data-product="Mantis Blades" aria-label="Mantis Blades, fictional Cyberpunk game artwork"><img src="assets/mantis-blades.png" alt="Mantis Blades game artwork"></button>
-            <button class="product-card gorilla" data-product="Gorilla Arms" aria-label="Gorilla Arms, fictional Cyberpunk game artwork"><img src="assets/gorilla-arms.png" alt="Gorilla Arms game artwork"></button>
-          </div>
-        </div>
-        <div class="about view" data-view="about" hidden>
-          <h1 class="section-title">About Us</h1>
-          <div class="about-copy"><p>In Night City, staying human is a choice. At CYBERPUNK, we bring you the latest chrome, cyberware, and body modifications to keep you ahead of the game. From cutting-edge implants to high-tech enhancements, we've got everything you need to upgrade your body and make a statement.</p><p><strong>Don't stay full ganic, choom.</strong></p></div>
-          <a href="#products" class="portrait portrait-v" aria-label="Explore chromes"><img class="portrait-bg" src="assets/v-bg.png" alt=""><img class="portrait-person" src="assets/v.png" alt="V wearing a Samurai jacket"></a>
-        </div>
-        <div class="contact view" data-view="contact" hidden>
-          <h1 class="section-title">Contact Us</h1>
-          <p>Any questions or remarks? Just write us a message!</p>
-          <button class="holophone" id="holophone">SYNC TO HOLOPHONE</button>
-        </div>
-        <img class="divider" src="assets/line.svg" alt="">
       </section>
-    </div>
-  </main>
-  <dialog id="panel">
-    <button class="close" aria-label="Close dialog">×</button>
+
+      <section class="dashboard view content-section" data-view="dashboard" aria-labelledby="dashboard-title" hidden>
+        <div class="section-heading"><p class="eyebrow">Night City // Character selection</p><h1 id="dashboard-title">CHOOSE YOUR CHROME</h1><p>Explore the looks of two iconic characters, then discover the fictional cyberware collection.</p></div>
+        <div class="character-grid">
+          <a href="#products" class="portrait portrait-v" aria-label="Explore the catalog inspired by V"><img class="portrait-bg" src="assets/v-bg.jpg" alt=""><img class="portrait-person" src="assets/v.png" alt="V wearing a Samurai jacket"><div class="portrait-caption"><span>01 / Night City</span><h2>V</h2><p>Explore chromes <span aria-hidden="true">↗</span></p></div></a>
+          <a href="#products" class="portrait portrait-johnny" aria-label="Explore the catalog inspired by Johnny Silverhand"><img class="portrait-bg" src="assets/johnny-bg.jpg" alt=""><img class="portrait-person" src="assets/johnny.png" alt="Johnny Silverhand playing a guitar"><div class="portrait-caption"><span>02 / Samurai</span><h2>Johnny Silverhand</h2><p>Explore chromes <span aria-hidden="true">↗</span></p></div></a>
+        </div>
+      </section>
+
+      <section class="products view content-section" data-view="products" aria-labelledby="products-title" hidden>
+        <div class="section-heading"><p class="eyebrow">Night City // Catalog</p><h1 id="products-title">Available Chromes</h1><p>Browse the design and artistry of fictional cyberware from Cyberpunk 2077.</p></div>
+        <div class="product-grid">
+          <article class="product-card"><div class="product-media"><img src="assets/mantis-blades.jpg" alt="Fictional Mantis Blades concept illustration" loading="lazy"></div><div class="product-copy"><p class="product-type">01 / Cyberware concept</p><h2>Mantis Blades</h2><p>Recognizable game artwork with an angular, futuristic silhouette and the distinctive industrial style of Night City.</p><button type="button" class="button card-action" data-product="Mantis Blades">View concept <span aria-hidden="true">↗</span></button></div></article>
+          <article class="product-card"><div class="product-media"><img src="assets/gorilla-arms.jpg" alt="Fictional Gorilla Arms cybernetic character concept illustration" loading="lazy"></div><div class="product-copy"><p class="product-type">02 / Cyberware concept</p><h2>Gorilla Arms</h2><p>A cybernetic arm concept defined by metallic textures, blue accents, and the mechanical visual language of the game.</p><button type="button" class="button card-action" data-product="Gorilla Arms">View concept <span aria-hidden="true">↗</span></button></div></article>
+        </div>
+        <p class="catalog-note">All entries are fictional game concepts. This educational prototype is not a real store.</p>
+      </section>
+
+      <section class="about view content-section" data-view="about" aria-labelledby="about-title" hidden>
+        <div class="about-layout">
+          <div class="about-copy"><p class="eyebrow">Night City // Our identity</p><h1 id="about-title">About Us</h1><p>In Night City, staying human is a choice. At CYBERPUNK, we explore the chrome, streetwear-inspired style, and futuristic visual identity of Cyberpunk 2077.</p><p>Our fan-made catalog celebrates the art and imagination behind the game, bringing its unmistakable neon-lit aesthetic into a simple, interactive website.</p><p class="tagline">Don't stay full ganic, choom.</p><a href="#products" class="button card-action">Explore the catalog <span aria-hidden="true">↗</span></a></div>
+          <a href="#products" class="portrait portrait-v about-portrait" aria-label="Explore chromes"><img class="portrait-bg" src="assets/v-bg.jpg" alt=""><img class="portrait-person" src="assets/v.png" alt="V wearing a Samurai jacket"><div class="portrait-caption"><span>Night City</span><h2>Make a statement.</h2></div></a>
+        </div>
+      </section>
+
+      <section class="contact view content-section" data-view="contact" aria-labelledby="contact-title" hidden>
+        <div class="section-heading"><p class="eyebrow">Night City // Communications</p><h1 id="contact-title">Contact Us</h1><p>Any questions or remarks? Just write us a message!</p></div>
+        <div class="contact-panel"><p class="contact-label"><span class="signal-dot" aria-hidden="true"></span> Holophone interface online</p><h2>Connect with us</h2><p>Open the contact form to send a simulated message. This project does not connect to a real messaging service.</p><button class="button holophone" type="button" id="holophone">SYNC TO HOLOPHONE <span aria-hidden="true">↗</span></button></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner"><div class="footer-brand"><a href="#home">CYBERPUNK<span> / 2077</span></a><p>Where streetwear meets the cyberware.</p></div><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav></div>
+      <div class="footer-bottom"><p>© 2026 Student web design project. Unofficial Cyberpunk 2077 fan concept.</p><p>Game name, artwork, and logos belong to their respective owners.</p></div>
+    </footer>
+  </div>
+
+  <dialog id="panel" aria-labelledby="panel-title" aria-describedby="panel-description">
+    <button class="close" type="button" aria-label="Close dialog">×</button>
+    <p class="eyebrow">Night City // Terminal</p>
     <h2 id="panel-title"></h2>
     <p id="panel-description"></p>
-    <form id="contact-form" hidden><label>Message<textarea rows="4" required placeholder="Write a demo message"></textarea></label><button type="submit" class="dialog-action">Send demo message</button></form>
+    <form id="contact-form" hidden>
+      <div class="contact-fields">
+        <label for="contact-name">Name <span aria-hidden="true">*</span><input id="contact-name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
+        <label for="contact-email">Email <span aria-hidden="true">*</span><input id="contact-email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="full" for="contact-subject">Subject <span aria-hidden="true">*</span><input id="contact-subject" type="text" required maxlength="100" placeholder="What is your message about?"></label>
+        <label class="full" for="contact-message">Message <span aria-hidden="true">*</span><textarea id="contact-message" required minlength="5" maxlength="1000" rows="4" placeholder="Write a demo message"></textarea><small id="message-count" aria-live="off">0 / 1000 characters</small></label>
+      </div>
+      <p class="form-notice">Use sample details only. Fields marked * are required. Nothing is sent or saved.</p>
+      <button type="submit" class="button dialog-action">Send demo message <span aria-hidden="true">↗</span></button>
+    </form>
+    <p id="panel-status" class="status" role="status" hidden></p>
   </dialog>
+  <noscript><p class="noscript">Please enable JavaScript to navigate the full website.</p></noscript>
 </body>
 </html>
